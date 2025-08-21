@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Syllabus List</title>
+</head>
+<body>
+    <h2>Uploaded Syllabus</h2>
+    <ul>
+        {% for syllabus in syllabus_files %}
+            <li>
+                <a href="{{ syllabus.file.url }}">{{ syllabus.title }}</a> (Uploaded on: {{ syllabus.uploaded_at }})
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'upload_syllabus' %}">Upload New Syllabus</a>
+</body>
+</html>

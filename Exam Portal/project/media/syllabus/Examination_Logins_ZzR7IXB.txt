@@ -1,0 +1,13 @@
+Login: principal@netxplore.in
+Password: Netx@2022
+
+Teacher
+Login: physics@netxplore.in
+Password: Netx@2022
+
+Students: Netxplore2023_XI_10
+Login: Suni@001690
+
+
+https://unifytree.in
+

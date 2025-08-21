@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login to Download Hall Ticket</title>
+</head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+         /* Basic styling for the layout */
+         body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container-fluid {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            height: 100vh;
+            width: 250px;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-size: 18px;
+            display: block;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        /* Content area */
+        .content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            display:flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout-btn {
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            float: right;
+            margin-top: 10px;
+        }
+
+        /* Hall Ticket Section Styles */
+        .hall-ticket-section {
+            padding: 30px;
+            background-color: azure;
+            margin-left: 250px;
+            margin-bottom: 0;
+            height: calc(100vh - 80px); /* Full height minus the header */
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .hall-ticket-section h2 {
+            text-align: center;
+            font-size: 28px;
+            color:black;
+            margin-bottom: 30px;
+        }
+
+        .hall-ticket-section form {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .hall-ticket-section form button {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hall-ticket-section form button:hover {
+            background-color: green;
+        }
+
+        .hall-ticket-section form input[type="text"],
+        .hall-ticket-section form input[type="password"],
+        .hall-ticket-section form select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .hall-ticket-section form input[type="text"]:focus,
+        .hall-ticket-section form input[type="password"]:focus,
+        .hall-ticket-section form select:focus {
+            border-color: black;
+            outline: none;
+        }
+
+    </style>
+<body>
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <h2 class="text-center text-white">Student Dashboard</h2>
+        <a href="{% url 'hall_ticket_login' %}">Downloading Hallticket</a>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content">
+        <div class="header">
+            <h3>Welcome, Student!</h3>
+            <button class="logout-btn"><a href="{% url 'student_dashboard' %}">Logout</a></button>
+        </div>
+    </div>
+
+    <!-- Hall Ticket Section -->
+    <div class="hall-ticket-section">
+        <h2>Enter Your Details to Access Hall Ticket</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

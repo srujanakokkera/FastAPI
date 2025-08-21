@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+         /* Make sure both the image and form container take up the full height of the viewport */
+         .container-fluid {
+            display: flex;
+            justify-content:space-around;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            background-color: azure;
+            padding: 0 20px;  /* Add padding to the left and right sides of the container */
+        }
+
+        /* Style for the form container */
+        .form-container {
+            width: 45%; /* Occupy 45% of the width */
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            /* display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; /* Center content horizontally */
+        }
+
+        /* Style for the image container */
+        .image {
+            width: 45%; /* Occupy 45% of the width */
+            height: 100%;
+            padding: 15px; /* Add padding around the image container */
+            box-sizing: border-box; /* Ensure padding doesn't affect the total width */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Make the image fully responsive and ensure it fits without cropping */
+        .login-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;  /* Ensures the entire image fits inside the container */
+            border-radius: 10px;
+        }
+
+        /* Optional: Additional styling for buttons and messages */
+        .btn {
+            padding: 10px;
+            font-size: 16px;
+            
+        }
+
+        .alert-message {
+            color: red;
+            font-size: 16px;
+        }
+        h2{
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="image">
+            <img src="{% static 'img/online-exam.gif' %}" alt="Image" class="login-image">
+        </div>
+        
+        <div class="form-container">
+            <h2>Login</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+                <p><a href="{% url 'forgot_password' %}">Forgot Password?</a></p>
+            </form>
+            {% for message in messages %}
+                <p style="color: red;">{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
